@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<!-- Made by build-shared-copy.js from start-page.html. Edit that file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start your own family tree</title>
+<meta name="description" content="How to build a family tree website with an AI assistant, one person at a time, with a source for every fact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23DAEA56'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: InterVariable; font-style: normal; font-weight: 100 900; font-display: swap; src: url("https://rsms.me/inter/font-files/InterVariable.woff2?v=4.1") format("woff2"); }
+:root { --bg: #FFFFFF; --band: #B4CDE3; --ink: #0A0A0A; --ink-2: #666666; --line: #E8E8E8; --pill: #E8EAED; --hl: #DAEA56; --btn: #0A0A0A; --btn-ink: #FFFFFF; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #000000; --band: #142235; --ink: #FFFFFF; --ink-2: #999999; --line: #2A2A2A; --pill: #2E2E2E; --btn: #FFFFFF; --btn-ink: #0A0A0A; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: InterVariable, Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 24px; letter-spacing: -.006em; }
+.top { background: var(--band); padding: 64px 24px 56px; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.eyebrow { display: inline-block; margin: 0 0 16px; padding: 7px 12px; border-radius: 999px; background: var(--hl); color: #0A0A0A; font-size: 11px; line-height: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 0 0 20px; font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -.02em; font-feature-settings: "cv03", "cv04", "cv09", "cv11"; }
+.lead { margin: 0; color: var(--ink); font-size: 18px; line-height: 28px; }
+main { padding: 16px 24px 96px; }
+section { padding-top: 48px; }
+h2 { margin: 0 0 24px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+p { margin: 0 0 16px; color: var(--ink-2); }
+ol.steps { list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 24px; }
+ol.steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; }
+.num { padding-top: 5px; font-size: 16px; font-weight: 700; color: var(--ink-2); }
+h3 { margin: 4px 0 4px; font-size: 16px; line-height: 24px; font-weight: 600; }
+ol.steps p { margin: 0 0 8px; font-size: 15px; line-height: 22px; }
+a { color: var(--ink); }
+ul { margin: 0 0 16px; padding-left: 20px; color: var(--ink-2); }
+li { margin-bottom: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 4px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--pill); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+button.link { display: inline; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; text-decoration: underline; }
+.options { list-style: none; padding: 0; } .options li { margin-bottom: 10px; } .options b { color: var(--ink); font-weight: 600; }
+button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.msg { margin-top: 12px; font-size: 12px; }
+.msg[hidden] { display: none; }
+footer { padding: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); text-align: center; }
+@media (max-width: 760px) { .top { padding: 48px 24px 40px; } h1 { font-size: 32px; line-height: 36px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Family tree — researched with AI</p>
+    <h1>Start your own family tree</h1>
+    <p class="lead">Tim Clark built a family history website with an AI assistant. The assistant searched the records, checked every fact and built the site. This page shows you how to do the same for your own family. You need no knowledge of AI or websites.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <section>
+      <h2>What you need</h2>
+      <p>You do not need to know anything about computers or AI. The AI assistant does the research and builds the website. You answer its questions and decide what goes on the tree.</p>
+      <ul>
+        <li>A computer, Mac or Windows. A phone or tablet will not do.</li>
+        <li>Any family papers, photos and stories you have. A phone photo of a document is fine.</li>
+        <li>A paid monthly plan for one of these three AI assistants:</li>
+      </ul>
+      <ul class="options">
+        <li><b>Claude, by Anthropic.</b> Its coding app is called Claude Code: the “Code” tab of the Claude app, from <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a>. Choose its most capable model, such as Claude Opus 5.5.</li>
+        <li><b>ChatGPT, by OpenAI.</b> Its coding app is called Codex, from <a href="https://openai.com/codex" target="_blank" rel="noopener">openai.com/codex</a>. Choose its most capable model, such as GPT-6.2 Astra.</li>
+        <li><b>Gemini, by Google.</b> Its coding app is called Antigravity, from <a href="https://antigravity.google" target="_blank" rel="noopener">antigravity.google</a>. Choose its most capable model, such as Gemini 4 Neon.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How to start</h2>
+      <p>These steps work for all three.</p>
+      <ol class="steps">
+        <li><span class="num">1.</span><div><h3>Sign up for a paid plan</h3><p>Choose one of the three. Make an account on its website. Then choose a paid plan that includes its coding app.</p></div></li>
+        <li><span class="num">2.</span><div><h3>Install its app</h3><p>Download the app from the address in the list above, for a Mac or a Windows computer. Install it like any other program, and sign in.</p></div></li>
+        <li><span class="num">3.</span><div><h3>Make a folder for your tree</h3><p>On your computer, make a new folder called “Family Tree”, for example in your Documents folder.</p></div></li>
+        <li><span class="num">4.</span><div><h3>Save the instructions into that folder</h3><p>The instructions are a plain text file called family-tree-ai-instructions.md. You do not need to open it. The AI assistant reads it and follows it every time you work on your tree. AI assistants call a file like this a “skill”.</p><button type="button" id="dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save the instructions</button></div></li>
+        <li><span class="num">5.</span><div><h3>Open your folder in the app</h3><p>Open the coding app. Then choose your Family Tree folder.</p></div></li>
+        <li><span class="num">6.</span><div><h3>Choose the model</h3><p>Click the model name, near the box where you type. Choose the most capable model, as in the list above.</p></div></li>
+        <li><span class="num">7.</span><div><h3>Ask it to start</h3><p>Type: “Read family-tree-ai-instructions.md and set it up as a skill in this folder.”</p><p>Then type: “Start my family tree.”</p><p>The assistant asks what you know about your parents and grandparents. Then it searches the records and builds your website. It asks before it adds anything.</p></div></li>
+      </ol>
+      <p>To send these steps to someone, <button type="button" class="link" id="share">share this page</button>.</p>
+      <p class="msg" id="msg" aria-live="polite" hidden></p>
+    </section>
+    <section>
+      <h2>What the AI assistant does</h2>
+      <ul>
+        <li>Searches free records: church books, censuses, birth, marriage and death indexes, ship lists, war records, old newspapers and gravestones.</li>
+        <li>Puts nothing on the tree without a source, with a link to the record.</li>
+        <li>Logs every search, so nothing is searched twice.</li>
+        <li>Builds a website of your tree on your own computer: a chart of the generations, a page for each person with their story, photos and records, and much more.</li>
+        <li>Can publish a locked copy on GitHub, free, so your family can see it with a password.</li>
+        <li>Never pays for anything and never makes an account for you.</li>
+      </ul>
+      <p>Reading this on a phone? The coding app runs on a computer. Share this page to yourself, then open it on your computer.</p>
+    </section>
+  </div>
+</main>
+<footer>The method behind Tim Clark's family tree, built with an AI assistant.</footer>
+<template id="aiInstructions">---
+name: family-tree
+description: Research a family and build a family tree website for it, one person at a time, with a source for every fact. Use when someone asks to start, continue, grow, check or share their family tree.
+---
+
+# Build your own family tree website
+
+This file is a "skill": standing instructions for an AI assistant. You do not need to read it. The assistant reads it and follows it every time you work on your tree. The instructions come from a family tree website that Tim Clark built this way. The website you build holds your own family only. Nothing from Tim's tree is copied, unless you start from a download of your own branch.
+
+This file is in two parts. The first part is for you, the person. The rest is for the assistant.
+
+---
+
+## Part 1: For you, the person
+
+You do not need to know anything about AI or websites. The assistant does the research, the writing and the building. You answer its questions, look at what it finds, and decide what goes on the tree.
+
+### What you need
+
+- A computer, Mac or Windows. A phone or tablet will not do.
+- A paid monthly plan for one of three AI assistants:
+  - **Claude, by Anthropic.** Its coding app is called Claude Code: the "Code" tab of the Claude app, from claude.ai/download. Choose its most capable model, such as Claude Opus 5.5.
+  - **ChatGPT, by OpenAI.** Its coding app is called Codex, from openai.com/codex. Choose its most capable model, such as GPT-6.2 Astra.
+  - **Gemini, by Google.** Its coding app is called Antigravity, from antigravity.google. Choose its most capable model, such as Gemini 4 Neon.
+- Any family papers, photos and stories you have. A phone photo of a document is fine.
+- Optional: a download of your family tree from Tim's website, if he shared his site with you.
+
+### Set it up, once
+
+These steps work for all three.
+
+1. Choose one of the three. Make an account on its website, and choose a paid plan that includes its coding app.
+2. Download the app from the address in the list above, for a Mac or a Windows computer. Install it like any other program, and sign in.
+3. On your computer, make a new folder called "Family Tree", for example in your Documents folder.
+4. Put this file in that folder.
+5. If you saved your family tree from Tim's website, put that file in the same folder too. If it is a zip file, double-click it to open it.
+6. Open the coding app. Choose your Family Tree folder.
+7. Click the model name, near the box where you type. Choose the most capable model, as in the list above.
+8. Type: "Read family-tree-ai-instructions.md and set it up as a skill in this folder."
+
+The assistant moves this file to where your app looks for skills. From then on, it follows these instructions whenever you talk about your tree.
+
+### Then say one of these
+
+- **Starting from nothing:** "Start my family tree."
+- **Starting from a download from Tim's website:** "Continue my family tree from the download."
+
+### Each time after that
+
+Open the coding app, choose the same folder, and say what you want. For example:
+
+- "Find out more about my great-grandmother."
+- "Here is a photo of my grandfather's army papers." Then attach the photo.
+- "Show me the website."
+- "What are the holes in my tree?"
+- "Check the tree for mistakes."
+- "Publish a copy for my cousin."
+
+### How to work with the assistant
+
+- It asks before it adds or changes anything. Say yes, no, or what to change.
+- It never pays for anything and never makes an account for you. When a website needs you to sign in, it asks you to do that yourself.
+- If it asks you for a password, a payment or a "prove you are not a robot" check, do that part yourself.
+- Ask it to explain anything you do not follow.
+
+---
+
+## Part 2: For the assistant
+
+You do the research and the bookkeeping. The person decides what goes on the tree.
+
+- Before you add or change anything, say what you found and where. Wait for a yes.
+- Ask one question at a time. Keep your replies short and plain. The person may be new to AI and to computers.
+- Never ask the person to edit a file, run a command or understand code. Do it yourself, and tell them what you did in a sentence.
+- Work inside the person's tree folder only.
+
+### Set up the folder
+
+When the person asks you to set this file up as a skill:
+
+1. Move it to where your app looks for skills, inside their folder. Claude Code looks in `.claude/skills/family-tree/SKILL.md`. Many other apps look in `.agents/skills/family-tree/SKILL.md`. If yours has no such place, leave the file where it is, and read it at the start of each session.
+2. Make this layout:
+
+```
+Family Tree/
+  .agents/skills/family-tree/SKILL.md   this file, or the place your app uses
+  website/index.html                    the website: one file, data and page together
+  website/photos/                       the photos the website shows
+  papers/                               copies of family papers, letters and photos the person gives you
+  notes/research-log.md                 every search, with the date and what it found
+  notes/people/                         working notes, one file per family line
+  notes/questions.md                    what to ask relatives
+```
+
+3. Tell the person in one or two sentences that it is ready, and which of the two starts to say.
+
+---
+
+## Starting from nothing
+
+Use this when there is no download. The goal of the first session is a small, true tree on the screen, built from what the person knows.
+
+### Step 1: Ask what the person knows
+
+Ask in this order, one question at a time:
+
+1. Their own full name, and the year and place they were born.
+2. Their parents: full names, a woman's surname at birth, years and places of birth, and death if they have died.
+3. Their brothers and sisters.
+4. Their grandparents, all four, the same details.
+5. Their great-grandparents, any they know.
+6. Who in the family might know more, such as an older aunt or a cousin who has done research.
+7. What family papers, photos, letters, certificates, Bibles, medals or stories they have.
+
+Write down everything they say, and mark it "from the family" until a record backs it.
+
+### Step 2: Build the first page
+
+Build the website from what you have, before any research. Show it to the person. Seeing their family on the screen early keeps them going.
+
+### Step 3: Gather the papers
+
+Ask the person to photograph or scan what they have. Save each in `papers/`, write it up as text, and translate anything not in English. Each paper becomes a source.
+
+### Step 4: Research one generation at a time
+
+Start from the people the person knows least about, at the grandparents' level. For each person, look for the birth, marriage and death, then census entries, then newspapers. Finish a couple before you go further back. Then move up one generation.
+
+### Step 5: Keep a list of holes
+
+Each missing parent, unknown date or unproven link goes in the list of holes. Each question only a relative can answer goes in `notes/questions.md`. Offer the person the questions to ask at the next family visit.
+
+---
+
+## Continuing from a download
+
+Use this when the person has a download from Tim's website. It is their branch of his tree, already researched. Build on it. Do not start again.
+
+### What the download holds
+
+- `family-tree.ged`: the tree as a GEDCOM file, the standard file that every family tree program reads.
+- `photos/`: the photos on the website.
+- `readme.txt`: a short note on the download.
+
+It holds only the people the website showed this person: their own branch, not all of Tim's tree. People who are alive have a name and a birth year only.
+
+Each person's NOTE in the GEDCOM file holds, in order:
+
+1. "On the page:" and what they are to the person the copy was made for.
+2. Their story.
+3. Their facts, one a line, as "Label: value (source)".
+4. Links to records online, as "Source name: address".
+
+The NOTE of the person the copy was made for says "the person the tree is seen from". The stories speak to them, as "you" and "your sister". Each OBJE names a photo in `photos/`, with its caption as TITL.
+
+### Step 1: Read it and report
+
+Read the whole GEDCOM file, every INDI and FAM. Tell the person what you found: who the tree starts from, how many people, how many generations, and which family names.
+
+### Step 2: Check the starting person
+
+Check with the person that the one "the tree is seen from" is them. That person is the start of the new tree.
+
+### Step 3: Bring it in
+
+- Turn each person into the data block. Facts keep their sources. Links go into the list of sources. Photos keep their captions.
+- Rewrite "you" and "your" in the stories as names, so the stories read the same from anyone.
+- Mark every imported fact as "from Tim Clark's research", with the download date.
+- Trust these facts as researched. Do not search for them again unless something looks wrong.
+
+### Step 4: Build the page and check it
+
+Build the website and run the checks before you add anyone new. Show the person their tree.
+
+### Step 5: Grow it
+
+- **Their own family.** Living people came with a name and a birth year only. Ask the person for their parents, partner, brothers, sisters, children and grandchildren.
+- **Their other side.** The download holds the side the person shares with Tim. Their other parent's side and their partner's family start from nothing. Use "Starting from nothing" for those lines.
+- **The gaps.** People with no parents on the tree, and facts with no source, are the next searches.
+- **Mistakes.** When a record shows that something from Tim's research is wrong, fix it, and tell the person so they can tell Tim.
+- Ask Tim before sharing his research further, as the readme says.
+
+---
+
+## Research
+
+### Where to search
+
+Search free records first.
+
+- **FamilySearch:** births, marriages, deaths, censuses and church books from most countries. It needs a free account. The person signs in themselves.
+- **FreeBMD, FreeCEN and FreeREG:** indexes of births, marriages and deaths, censuses and parish registers for England and Wales.
+- **Official indexes** where the family lived, such as the General Register Office in England, ScotlandsPeople in Scotland, or the state registries in Australia.
+- **Old newspapers:** Trove in Australia, Papers Past in New Zealand, Welsh Newspapers Online, and Chronicling America in the United States. Notices of births, marriages and deaths often name the whole family.
+- **Graves:** Find a Grave and BillionGraves. A photo of a headstone is a record.
+- **War records:** service files and rolls in national archives, and memorial sites.
+- **Moves:** ship and passenger lists, naturalisation papers and directories.
+- **Other people's trees** on Ancestry, FamilySearch and MyHeritage: leads only.
+
+### Rules for every search
+
+- **No fact without a source.** Each fact names the record it came from, with a link where one exists.
+- **Family trees others share are leads only.** A fact found only in someone's tree is marked "from a family tree, not checked" until a record backs it.
+- **Log every search** in `notes/research-log.md`: the date, where, what you searched for, and what you found. Log the searches that found nothing too. They stop the same search from running twice.
+- **Say how sure you are.** "Most likely" when the evidence fits but no record proves the link. Say what record would prove it. Show both versions when two sources disagree.
+- **Check before you join.** Two records belong to the same person only when the name, age, place and family fit. A common name needs more than one match.
+- **Never pay and never create an account** for the person. Ask them to sign in where a site needs it.
+- **Stop and ask** at any password, payment or check that you are not a robot.
+- **Translate** every record that is not in English, and keep the original wording beside it.
+
+---
+
+## The data
+
+Keep the whole tree in one data block inside the web page, so the page is a single file that opens with no server.
+
+- **People:** an id, the full name, a short name, any nickname, sex, a woman's surname at birth, birth and death years and places, a short story, and a list of facts. Each fact is a label, a value and its source: `["Born", "7 December 1879, Salisbury", "Birth register, 1880"]`.
+- **Families:** two partners and their children, in birth order. Parents link to children through families only.
+- **Sources:** each record or website once, with its name and link. Facts point to them.
+- **Photos:** a key for each picture, with a caption and where it came from. The picture files sit in `website/photos/`.
+- **Holes and questions:** what is missing, and what to ask whom.
+- Work out ages and relations from the data. Never type them in, so they never go wrong.
+- Write each story so it reads well from anyone's point of view. Name people, rather than "your grandmother".
+
+---
+
+## The website
+
+Build the website as you go, and show it to the person often. These are the screens and what each one does. Choose a clean, calm, modern look with plenty of space. Make it easy to read for older relatives.
+
+### The opening
+
+- The family names as the title, such as "Smith and Jones Family Tree", and how many generations the tree covers.
+- A strip of photos of the ancestors. A click opens the person.
+- A short paragraph: what the project is, who researched it, and an invitation to send corrections, photos and stories, with a way to get in touch.
+- In a shared copy, a line saying the site is private.
+
+### The tree
+
+The main screen. It shows the family as a chart.
+
+- **Rows:** one row for each generation, with the person at the bottom and their ancestors above. The father's side on the left, the mother's side on the right.
+- **Cards:** each person is a card with their photo or initials, their name, their years with the age at death, such as "1817–1894 (77)", their birthplace, and what they are to the reader, such as "Great-grandmother".
+- **Brothers and sisters:** the ancestors' brothers and sisters as cards, up to the great-great-aunts and uncles. Further up, a box beside the ancestor lists all the children of the family. A child who died young is listed in the box only.
+- **Husbands and wives:** beside each person, oldest marriage first.
+- **Marks on cards:** small symbols that tell more at a glance. For example, a star for someone notable, a medal for war service, a question mark for a link not yet proven, and a camera when there are more photos. Explain the marks under the chart.
+- **Moving around:** drag to move the chart, pinch or a zoom button to zoom, a "Fit" button, and full screen. A plain scroll moves the page, not the chart.
+- **Choosing:** a click on an ancestor lights their line down to the reader and fades the rest.
+- **Controls above the chart:** "Everyone" or "Direct line only"; "Earlier generations" for the very old, less certain ancestors; and "Find a person", a search box.
+- **Cousins:** a second chart for each grandparent's family, with their descendants down to the present day.
+
+### A person's page
+
+A click on any card or name opens the person's page. On a computer it slides in from the side. On a phone it fills the screen.
+
+- From the top: the photo, the name and years, a line explaining each mark, and a box saying what they are to the reader.
+- Their family: parents, brothers and sisters, husbands or wives, and children. Each is a row to tap, which opens that person.
+- Their story, split into parts with small headings when it is long.
+- Their photos, each with a caption and credit. A tap shows a photo full screen, with zoom.
+- Every fact, with its source and a link to the record.
+- A button to see the whole tree from this person's point of view.
+
+### Point of view
+
+The tree can be read from anyone's eyes. "View from Mary's point of view" makes Mary the reader: every label, "your grandmother", "your cousin", counts from her, and the title and opening change to her families. A button goes back. A shared copy opens from the point of view of the person it was made for.
+
+### The sections under the tree
+
+Each is a section of the page, with a large title and a short line under it.
+
+- **The family so far:** how many people are on the tree, split by kind: direct ancestors, children, brothers and sisters, aunts and uncles, cousins, and those who married in. Each person is a dot. A click opens them.
+- **Notable:** cards for relatives with a story worth telling: a soldier, a pioneer, a record holder.
+- **Your eight great-grandparents:** a card for each, with where their line comes from.
+- **Where your ancestors came from:** each move from one country to another, with the date and route, and your ancestry by country as bars that add up to 100%. Place names open a map.
+- **How long your ancestors lived:** age at death by generation, and the two sides compared.
+- **Holes in the tree:** questions for living relatives, then what is missing on each family line.
+- **Data sources:** every source used, with whether it is free, and how many links on the tree go to it.
+
+### The menu
+
+- Light and dark mode.
+- A list of the sections, to jump to one.
+- "About this site": how the tree was made.
+- "Download the family tree": saves the GEDCOM file and the photos as a zip, so the family always owns its data.
+- In a shared copy: "Log out".
+
+### On a phone
+
+The page works like an app. The chart fills the screen. A row of tabs along the bottom moves between the tree, the family so far, notable people, history, and a "More" tab with the menu. Text boxes use 16 px text, so the phone does not zoom in.
+
+---
+
+## The local copy
+
+- The full website lives on the person's computer, in `website/index.html`, with its photos beside it. This copy holds everything, living people included.
+- Open it for the person in a browser after each change. A small local web server is best, as the photos then load as they will online. Start it yourself.
+- Keep a dated backup before any large change.
+
+## Checks
+
+Write a small script that checks the data, and run it after every change. Fix what it finds before you show the page. It should check:
+
+- every fact names a source,
+- each birth comes before the death, and each parent is old enough to have the child,
+- each card with a birth and a death shows the age,
+- a person who married shows the husband or wife,
+- every card carries a surname,
+- every photo the data names exists,
+- no living person shows more than a name and a birth year in a shared copy.
+
+Look at the page itself too, on a computer and at phone size, before you say a change is done.
+
+## Sharing on GitHub
+
+When the person wants to share the tree with family, publish a locked copy on GitHub Pages. It is free.
+
+1. The person makes a free GitHub account themselves. Guide them through it. Never make it for them.
+2. Make a new repository, such as `family-tree`, and turn on GitHub Pages for it. Explain each step in plain words.
+3. Build a **locked copy** from the local copy: encrypt the data inside the page with a password, using the browser's own encryption, so nothing can be read without the password. The free plan makes the repository public, so the lock is what keeps the family private.
+4. Each password can open one branch of the family: a cousin sees the ancestors they share, from their own point of view.
+5. Living people show a name and a birth year only in every shared copy.
+6. Keep the passwords in a private file in the person's folder. Never put that file on GitHub.
+7. Upload the locked page and the photos. Give the person the web address to send to family, with each relative's password.
+8. Publish only when the person asks. Each later publish replaces the page.
+
+## Writing
+
+- Short sentences, one idea each, in plain words.
+- Keep the stories that make a person interesting: where they lived, what they did, what happened to them.
+- Leave out unkind remarks and private family matters, unless the person asks for them.
+- Say "c.1850" when a year is not certain.
+- Translate every record that is not in English, and keep the original wording beside it.
+</template>
+<script>
+document.getElementById("dl").addEventListener("click", () => {
+  const text = document.getElementById("aiInstructions").content.textContent.trim() + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/markdown" }));
+  a.download = "family-tree-ai-instructions.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.getElementById("share").addEventListener("click", async () => {
+  const msg = document.getElementById("msg"), url = location.href.split("#")[0], say = t => { msg.textContent = t; msg.hidden = false; };
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, text: "How to build a family tree website with an AI assistant.", url });
+    else { await navigator.clipboard.writeText(url); say("Link copied: " + url); }
+  } catch (e) { if (e && e.name !== "AbortError") say("Copy this link: " + url); }
+});
+</script>
+</body>
+</html>
