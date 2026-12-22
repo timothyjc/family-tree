@@ -34,6 +34,10 @@ li { margin-bottom: 6px; }
 button { display: inline-flex; align-items: center; gap: 8px; height: 40px; margin-top: 4px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--pill); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 button.link { display: inline; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: inherit; font-weight: inherit; text-decoration: underline; }
 .options { list-style: none; padding: 0; } .options li { margin-bottom: 10px; } .options b { color: var(--ink); font-weight: 600; }
+button:not(.link) { transition: box-shadow .12s cubic-bezier(.4, 0, .6, 1); }
+@media (hover: hover) { button:not(.link):hover { box-shadow: 0 2px 4px rgba(0, 0, 0, .14), 0 6px 16px rgba(0, 0, 0, .22); transition-timing-function: cubic-bezier(.4, 0, .2, 1); } }
+button:not(.link):active { box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+@media (prefers-reduced-motion: reduce) { button:not(.link) { transition: none; } }
 button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .msg { margin-top: 12px; font-size: 12px; }
 .msg[hidden] { display: none; }
